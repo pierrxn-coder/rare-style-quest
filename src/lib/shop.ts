@@ -11,6 +11,15 @@ export interface Product {
 
 export const SHIPPING_REAIS = 70;
 
+export const PROMO_MESSAGE =
+  "🎉 Parabéns! Você foi selecionado para conhecer a promoção especial da Rare Style!";
+
+export const PROMO_NOTICE =
+  "Oferta promocional: você paga somente R$ 70,00 de frete para envio. Confira as condições antes de continuar.";
+
+export const PROMO_TIMER_LABEL =
+  "Confira a disponibilidade da promoção antes de continuar.";
+
 const SHIRT_SIZES = ["PP", "P", "M", "G", "GG"];
 
 const SHOE_SIZES = [
