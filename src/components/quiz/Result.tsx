@@ -46,7 +46,7 @@ export function Result({
       <section className="overflow-hidden rounded-2xl border-2 border-red-600 bg-black text-white shadow-xl">
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
           <img
-            src="/chinelo.png"
+            src="/file_00000000f8f8820ebbb1fce84b01f78a.png"
             alt="Parabéns — chinelos RARE STORE"
             className="block h-full w-full object-contain"
             fetchPriority="high"
