@@ -1,20 +1,18 @@
-// Promotion details shown on the page. Edit these values to match the real campaign.
+// Promotion details shown on the page. Keep campaign information in this module.
 export const PROMO = {
   storeName: "RARE STORE",
   instagram: "@rarestore",
-  // The store has not set dates yet; the page tells users dates are announced on Instagram.
   datesNote: "Prazo de participação e data do sorteio são divulgados no Instagram oficial da loja.",
-  prizes: ["Camiseta Premium", "Camiseta Lacoste", "Tênis Top", "Boné Lacoste"],
+  prizes: ["Chinelos RARE STORE"],
   steps: [
     "Responda todas as perguntas do quiz.",
-    "Tire um print da tela com o seu resultado.",
-    "Siga a loja no Instagram e envie o print do resultado por direct:",
+    "Confira as informações e as regras oficiais da promoção.",
+    "Acompanhe as atualizações no Instagram oficial da loja:",
   ],
-  // Shipping on store purchases is free; the checkout charges only the piece.
-  // It is never a fee to take part in the draw and never releases a prize.
+  // Frete displayed for the listed purchase; it is not a fee to participate in a draw.
   shipping: {
-    feeReais: 0,
-    area: "para todo o Brasil",
-    scope: "Vale para compras na loja: o pagamento cobra só o valor da peça. Não é taxa de participação e não libera prêmios.",
+    feeReais: 25,
+    area: "consulte as condições no checkout",
+    scope: "O valor de frete informado é R$ 25,00. Confira o valor total e as condições no checkout; não é taxa de participação e não confirma prêmio.",
   },
 } as const;

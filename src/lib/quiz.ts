@@ -1,4 +1,4 @@
-export type ProfileId = "classico" | "street" | "esportivo" | "minimal";
+export type ProfileId = "conforto" | "versatil" | "casual" | "urbano";
 
 export interface QuizOption {
   label: string;
@@ -21,137 +21,139 @@ export interface StyleProfile {
 
 export const QUESTIONS: QuizQuestion[] = [
   {
-    id: "peca",
-    title: "Qual peça não pode faltar no seu look de Natal?",
+    id: "uso",
+    title: "Onde você mais usaria seu chinelo?",
     options: [
-      { label: "Camiseta de marca com logo discreto", profile: "classico" },
-      { label: "Camiseta oversized estampada", profile: "street" },
-      { label: "Tênis de corrida com amortecimento", profile: "esportivo" },
-      { label: "Boné preto básico", profile: "minimal" },
+      { label: "Em casa, sem pressa", profile: "conforto" },
+      { label: "Na rua e no dia a dia", profile: "versatil" },
+      { label: "Na praia ou na piscina", profile: "casual" },
+      { label: "No rolê com os amigos", profile: "urbano" },
     ],
   },
   {
-    id: "paleta",
-    title: "Qual paleta de cores mais combina com você?",
+    id: "prioridade",
+    title: "O que não pode faltar num chinelo?",
     options: [
-      { label: "Branco e azul claro", profile: "classico" },
-      { label: "Cores fortes e contrastes", profile: "street" },
-      { label: "Cinza, grafite e prata", profile: "esportivo" },
-      { label: "Preto total", profile: "minimal" },
+      { label: "Conforto pra usar por horas", profile: "conforto" },
+      { label: "Combinar com vários looks", profile: "versatil" },
+      { label: "Ser leve e fácil de limpar", profile: "casual" },
+      { label: "Um visual que chama atenção", profile: "urbano" },
     ],
   },
   {
-    id: "role",
-    title: "Onde você vai estrear o look?",
+    id: "cor",
+    title: "Qual estilo combina mais com você?",
     options: [
-      { label: "Ceia em família", profile: "classico" },
-      { label: "Rolê com os amigos", profile: "street" },
-      { label: "Viagem de fim de ano", profile: "esportivo" },
-      { label: "Festa à noite", profile: "minimal" },
+      { label: "Básico e confortável", profile: "conforto" },
+      { label: "Vai bem com tudo", profile: "versatil" },
+      { label: "Leve, clima de verão", profile: "casual" },
+      { label: "Marcante, sem exagero", profile: "urbano" },
     ],
   },
   {
-    id: "tenis",
-    title: "Seu tênis ideal é…",
+    id: "rotina",
+    title: "Como é um dia de folga perfeito?",
     options: [
-      { label: "Branco, cano baixo e limpo", profile: "classico" },
-      { label: "Chunky, chamando atenção", profile: "street" },
-      { label: "Running tecnológico", profile: "esportivo" },
-      { label: "Todo preto, sem detalhes", profile: "minimal" },
+      { label: "Descansar em casa", profile: "conforto" },
+      { label: "Resolver tudo e passear", profile: "versatil" },
+      { label: "Curtir um dia ao ar livre", profile: "casual" },
+      { label: "Encontrar a galera", profile: "urbano" },
     ],
   },
   {
-    id: "bone",
-    title: "Como você usa boné?",
+    id: "sensacao",
+    title: "Como você gosta que o chinelo fique no pé?",
     options: [
-      { label: "Aba curva, com logo bordado", profile: "classico" },
-      { label: "Aba reta, sempre", profile: "street" },
-      { label: "Só pra treinar ou correr", profile: "esportivo" },
-      { label: "Raramente — e só se for preto", profile: "minimal" },
+      { label: "Macio e gostoso de usar", profile: "conforto" },
+      { label: "Firme pra acompanhar o dia", profile: "versatil" },
+      { label: "Leve pra levar na mochila", profile: "casual" },
+      { label: "Com presença no visual", profile: "urbano" },
     ],
   },
   {
-    id: "frase",
-    title: "Qual frase mais te define?",
+    id: "escolha",
+    title: "Na hora de escolher, você prefere…",
     options: [
-      { label: "Elegância sem esforço", profile: "classico" },
-      { label: "A rua é minha passarela", profile: "street" },
-      { label: "Conforto em movimento", profile: "esportivo" },
-      { label: "Menos é mais", profile: "minimal" },
+      { label: "Priorizar o conforto", profile: "conforto" },
+      { label: "Uma opção pra várias ocasiões", profile: "versatil" },
+      { label: "Praticidade pro calor", profile: "casual" },
+      { label: "Um modelo com personalidade", profile: "urbano" },
     ],
   },
 ];
 
 export const PROFILES: Record<ProfileId, StyleProfile> = {
-  classico: {
-    id: "classico",
-    name: "Clássico Premium",
-    tagline: "Logo discreto, presença forte.",
+  conforto: {
+    id: "conforto",
+    name: "Conforto sem pressa",
+    tagline: "Seu ritmo pede leveza.",
     description:
-      "Você prefere peças de marca, cortes limpos e cores claras. Seu look de Natal é arrumado sem parecer forçado.",
-    pick: "Camiseta Premium",
+      "Você valoriza bem-estar no dia a dia e gosta de um chinelo confortável para relaxar e curtir cada momento.",
+    pick: "Um chinelo confortável para a rotina",
   },
-  street: {
-    id: "street",
-    name: "Street Raiz",
-    tagline: "A rua é sua passarela.",
+  versatil: {
+    id: "versatil",
+    name: "Vai com tudo",
+    tagline: "Prático e pronto pra acompanhar você.",
     description:
-      "Estampa grande, caimento oversized e atitude. Você usa a roupa pra se expressar e não tem medo de chamar atenção.",
-    pick: "Camiseta Lacoste",
+      "Você prefere uma escolha fácil de combinar, que acompanhe diferentes planos e momentos do seu dia.",
+    pick: "Um chinelo versátil para vários momentos",
   },
-  esportivo: {
-    id: "esportivo",
-    name: "Esportivo Tech",
-    tagline: "Conforto em movimento.",
+  casual: {
+    id: "casual",
+    name: "Clima de verão",
+    tagline: "Leveza pra aproveitar o dia.",
     description:
-      "Tecnologia, amortecimento e peças que acompanham seu ritmo. Do treino ao rolê, seu estilo é funcional.",
-    pick: "Tênis Top",
+      "Seu estilo combina com praticidade, momentos ao ar livre e aquela sensação descontraída dos dias de calor.",
+    pick: "Um chinelo leve e prático",
   },
-  minimal: {
-    id: "minimal",
-    name: "Dark Minimal",
-    tagline: "Menos é mais. Preto é tudo.",
+  urbano: {
+    id: "urbano",
+    name: "Casual com atitude",
+    tagline: "Conforto também tem presença.",
     description:
-      "Você aposta no básico bem feito: tons escuros, poucas peças e zero excesso. Discreto e sempre no estilo.",
-    pick: "Boné Lacoste",
+      "Você gosta de peças confortáveis com personalidade e escolhe o que combina com seu jeito de sair e curtir.",
+    pick: "Um chinelo casual com personalidade",
   },
 };
 
-/** Answers are the chosen option index per question, or null when not answered yet. */
+/** Answers are the selected option index per question, or null until answered. */
 export type Answers = (number | null)[];
 
 export function emptyAnswers(total = QUESTIONS.length): Answers {
   return Array.from({ length: total }, () => null);
 }
 
-/** The user may only move past a question after choosing an option for it. */
+/** A question can only be advanced after choosing one of its options. */
 export function canAdvance(answers: Answers, index: number): boolean {
   const value = answers[index];
   return typeof value === "number" && value >= 0;
 }
 
-/** Progress goes from 0% (nothing answered) to 100% (every question answered). */
+/** Progress is based on the number of answered questions. */
 export function progressPercent(answers: Answers): number {
   if (answers.length === 0) return 0;
-  const answered = answers.filter((a) => typeof a === "number").length;
+  const answered = answers.filter((answer) => typeof answer === "number").length;
   return Math.round((answered / answers.length) * 100);
 }
 
-/** Most chosen profile wins; ties go to the profile picked in the latest question. */
+/** The most frequent answer profile wins; ties go to the most recently selected one. */
 export function computeProfile(answers: Answers, questions: QuizQuestion[] = QUESTIONS): ProfileId {
-  const counts: Record<ProfileId, number> = { classico: 0, street: 0, esportivo: 0, minimal: 0 };
-  const lastSeen: Record<ProfileId, number> = { classico: -1, street: -1, esportivo: -1, minimal: -1 };
-  answers.forEach((choice, qi) => {
+  const profileIds = Object.keys(PROFILES) as ProfileId[];
+  const counts = Object.fromEntries(profileIds.map((id) => [id, 0])) as Record<ProfileId, number>;
+  const lastSeen = Object.fromEntries(profileIds.map((id) => [id, -1])) as Record<ProfileId, number>;
+
+  answers.forEach((choice, questionIndex) => {
     if (typeof choice !== "number") return;
-    const option = questions[qi]?.options[choice];
-    if (!option) return;
-    counts[option.profile] += 1;
-    lastSeen[option.profile] = qi;
+    const profile = questions[questionIndex]?.options[choice]?.profile;
+    if (!profile) return;
+    counts[profile] += 1;
+    lastSeen[profile] = questionIndex;
   });
-  const ids = Object.keys(counts) as ProfileId[];
-  return ids.reduce((best, id) => {
+
+  return profileIds.reduce((best, id) => {
     if (counts[id] > counts[best]) return id;
     if (counts[id] === counts[best] && lastSeen[id] > lastSeen[best]) return id;
     return best;
-  }, ids[0] as ProfileId);
+  }, profileIds[0] ?? "conforto");
 }

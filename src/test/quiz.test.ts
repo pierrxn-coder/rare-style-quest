@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { QUESTIONS, canAdvance, computeProfile, emptyAnswers, progressPercent } from "@/lib/quiz";
+import { QUESTIONS, PROFILES, canAdvance, computeProfile, emptyAnswers, progressPercent } from "@/lib/quiz";
 
 describe("quiz rules", () => {
-  it("blocks advancing while no option is selected", () => {
+  it("blocks advancing until the current question has an answer", () => {
     const answers = emptyAnswers();
     expect(canAdvance(answers, 0)).toBe(false);
     answers[0] = 2;
@@ -11,22 +11,30 @@ describe("quiz rules", () => {
     expect(canAdvance(answers, 1)).toBe(false);
   });
 
-  it("progress starts at 0% and reaches 100% when every question is answered", () => {
+  it("tracks progress from zero to completion across all six questions", () => {
     const answers = emptyAnswers();
+    expect(answers).toHaveLength(6);
     expect(progressPercent(answers)).toBe(0);
     answers[0] = 0;
     expect(progressPercent(answers)).toBe(17);
-    const full = QUESTIONS.map(() => 1);
-    expect(progressPercent(full)).toBe(100);
+    const complete = QUESTIONS.map(() => 1);
+    expect(progressPercent(complete)).toBe(100);
   });
 
-  it("every question has selectable options", () => {
+  it("has six slipper-related questions with four valid answer options each", () => {
     expect(QUESTIONS).toHaveLength(6);
-    for (const q of QUESTIONS) expect(q.options.length).toBeGreaterThanOrEqual(2);
+    for (const question of QUESTIONS) {
+      expect(question.options).toHaveLength(4);
+      expect(question.title.toLowerCase()).not.toContain("natal");
+      expect(question.options.every((option) => option.profile in PROFILES)).toBe(true);
+    }
   });
 
-  it("result is the most chosen style", () => {
-    expect(computeProfile([3, 3, 3, 0, 1, 2])).toBe("minimal");
-    expect(computeProfile([2, 2, 2, 2, 2, 2])).toBe("esportivo");
+  it("computes the matching chinelo profile and resolves ties by the latest answer", () => {
+    expect(computeProfile([0, 0, 0, 0, 0, 0])).toBe("conforto");
+    expect(computeProfile([1, 1, 1, 1, 1, 1])).toBe("versatil");
+    expect(computeProfile([2, 2, 2, 2, 2, 2])).toBe("casual");
+    expect(computeProfile([3, 3, 3, 3, 3, 3])).toBe("urbano");
+    expect(computeProfile([0, 1, 2, 3, 0, 1])).toBe("versatil");
   });
 });
