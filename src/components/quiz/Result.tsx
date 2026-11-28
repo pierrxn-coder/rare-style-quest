@@ -159,6 +159,15 @@ export function Result({
           </strong>
         </div>
 
+<a
+  href="https://pay.cakto.com.br/39ekr5t_1350703"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-5 block w-full rounded-xl bg-red-600 px-5 py-4 text-center font-black text-white"
+>
+  Continuar para o pagamento
+</a>
+
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
           O valor informado é referente ao envio de uma compra.
           Confira as condições e o valor total antes de realizar
