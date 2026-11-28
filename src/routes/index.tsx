@@ -64,7 +64,7 @@ function QuizPage() {
   const question = QUESTIONS[index];
 
   return (
-    <main className="mx-auto min-h-dvh w-full max-w-md">
+    <main className="mx-auto min-h-dvh w-full max-w-lg">
       {stage === "intro" && <Intro onStart={start} />}
       {stage === "quiz" && question && (
         <QuestionStep

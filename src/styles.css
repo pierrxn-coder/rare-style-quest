@@ -132,15 +132,42 @@
   }
 
   html {
+    min-width: 320px;
+    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
+    min-height: 100vh;
     background: var(--gradient-page);
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  select,
+  a {
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+
+  img {
+    max-width: 100%;
   }
 }
 
@@ -224,11 +251,70 @@
   animation: pop-check 0.25s ease-out both;
 }
 
+/* Polished surfaces and motion-safe interaction states for the quiz. */
+.intro-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in oklab, var(--primary) 72%, var(--border));
+  background:
+    radial-gradient(90% 85% at 100% 0%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
+    linear-gradient(145deg, var(--surface-raised), oklch(0.11 0.008 20) 72%);
+  box-shadow: var(--shadow-card);
+}
+
+.intro-hero h1 {
+  text-wrap: balance;
+}
+
+.quiz-benefit {
+  min-height: 4.5rem;
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+}
+
+.quiz-option {
+  min-height: 4.25rem;
+  border-color: color-mix(in oklab, var(--border) 88%, transparent);
+  box-shadow: 0 4px 14px -12px oklch(0 0 0 / 0.8);
+}
+
+.quiz-option[aria-checked="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent), var(--shadow-glow);
+}
+
+.quiz-action-bar {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .quiz-option {
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .quiz-option:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
 }
