@@ -17,7 +17,7 @@ export function Intro({ onStart }: { onStart: () => void }) {
       </header>
 
       <div className="mt-4 space-y-4 pb-8">
-        <ul class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <ul className="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
           <li className="flex flex-col items-center gap-1 rounded-lg bg-surface py-3"><Zap className="size-4 text-primary-glow" /> Rapidinho</li>
           <li className="flex flex-col items-center gap-1 rounded-lg bg-surface py-3"><ShieldCheck className="size-4 text-primary-glow" /> Sem cadastro</li>
           <li className="flex flex-col items-center gap-1 rounded-lg bg-surface py-3"><Gift className="size-4 text-primary-glow" /> Resultado na hora</li>

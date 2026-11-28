@@ -10,11 +10,27 @@ describe("quiz content", () => {
   });
 
   it("all results are slipper profiles, not old clothing profiles", () => {
-    expect(Object.values(PROFILES).map(({ name }) => name)).toEqual([
-      "Conforto sem pressa",
-      "Vai com tudo",
-      "Clima de verão",
-      "Casual com atitude",
+    expect(Object.values(PROFILES).map(({ id, name, pick }) => ({ id, name, pick }))).toEqual([
+      {
+        id: "conforto",
+        name: "Conforto sem pressa",
+        pick: "Um chinelo confortável para a rotina",
+      },
+      {
+        id: "versatil",
+        name: "Vai com tudo",
+        pick: "Um chinelo versátil para vários momentos",
+      },
+      {
+        id: "casual",
+        name: "Clima de verão",
+        pick: "Um chinelo leve e prático",
+      },
+      {
+        id: "urbano",
+        name: "Casual com atitude",
+        pick: "Um chinelo casual com personalidade",
+      },
     ]);
     expect(Object.values(PROFILES).every(({ pick }) => /chinelo/i.test(pick))).toBe(true);
   });
