@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { describe as describeProfile, QUESTIONS } from "@/lib/quiz";
+import { PROFILES, QUESTIONS } from "@/lib/quiz";
 
 describe("quiz content", () => {
   it("offers six short questions with relevant slipper options", () => {
@@ -10,12 +10,12 @@ describe("quiz content", () => {
   });
 
   it("all results are slipper profiles, not old clothing profiles", () => {
-    expect(Object.values(describeProfile).map(({ name }) => name)).toEqual([
+    expect(Object.values(PROFILES).map(({ name }) => name)).toEqual([
       "Conforto sem pressa",
       "Vai com tudo",
       "Clima de verão",
       "Casual com atitude",
     ]);
-    expect(Object.values(describeProfile).every(({ pick }) => /chinelo/i.test(pick))).toBe(true);
+    expect(Object.values(PROFILES).every(({ pick }) => /chinelo/i.test(pick))).toBe(true);
   });
 });

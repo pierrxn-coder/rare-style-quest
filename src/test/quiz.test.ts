@@ -37,4 +37,16 @@ describe("quiz rules", () => {
     expect(computeProfile([3, 3, 3, 3, 3, 3])).toBe("urbano");
     expect(computeProfile([0, 1, 2, 3, 0, 1])).toBe("versatil");
   });
+
+  it("uses the requested names and chinelo recommendations for all four profiles", () => {
+    expect(PROFILES.conforto.name).toBe("Conforto sem pressa");
+    expect(PROFILES.versatil.name).toBe("Vai com tudo");
+    expect(PROFILES.casual.name).toBe("Clima de verão");
+    expect(PROFILES.urbano.name).toBe("Casual com atitude");
+
+    expect(PROFILES.conforto.pick).toBe("Um chinelo confortável para a rotina");
+    expect(PROFILES.versatil.pick).toBe("Um chinelo versátil para vários momentos");
+    expect(PROFILES.casual.pick).toBe("Um chinelo leve e prático");
+    expect(PROFILES.urbano.pick).toBe("Um chinelo casual com personalidade");
+  });
 });
