@@ -17,7 +17,6 @@ export function Result({
 }) {
   const [seconds, setSeconds] = useState(600);
   const [selectedSize, setSelectedSize] = useState("");
-  const [imageUnavailable, setImageUnavailable] = useState(false);
 
   useEffect(() => {
     const deadline = Date.now() + 10 * 60 * 1000;
@@ -44,43 +43,31 @@ export function Result({
         <CheckCircle2 className="size-5" aria-hidden="true" /> Quiz concluído!
       </div>
 
-      <section className="overflow-hidden rounded-2xl border border-red-600 bg-black text-center text-white shadow-xl">
-        <div className="bg-red-600 px-4 py-3">
-          <p className="text-xs font-black uppercase tracking-[0.25em]">RARE STORE</p>
+      <section className="overflow-hidden rounded-2xl border-2 border-red-600 bg-black text-white shadow-xl">
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
+          <img
+            src="/chinelo.png"
+            alt="Parabéns — chinelos RARE STORE"
+            className="block h-full w-full object-contain"
+            fetchPriority="high"
+          />
         </div>
-        <div className="p-5 sm:p-6">
-          <p className="text-4xl" aria-hidden="true">🎉</p>
-          <h1 className="mt-3 text-display text-4xl">Você chegou ao final!</h1>
-          <p className="mt-3 text-base font-semibold">Obrigado por responder às perguntas.</p>
-          <p className="mt-2 text-sm leading-relaxed text-gray-300">
-            Seu perfil combina com <strong className="text-white">{profile.name}</strong> — {profile.tagline.toLowerCase()}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-gray-300">
-            Este resultado é apenas uma sugestão de estilo e não significa que você ganhou um prêmio.
-          </p>
 
-          {!imageUnavailable ? (
-            <img
-              src="/chinelo.png"
-              alt="Foto original do chinelo da RARE STORE"
-              className="mx-auto mt-5 max-h-72 w-full rounded-xl object-contain"
-              loading="lazy"
-              onError={() => setImageUnavailable(true)}
-            />
-          ) : (
-            <div className="mx-auto mt-5 grid min-h-40 w-full place-items-center rounded-xl border border-dashed border-red-500/70 bg-white/5 px-4 py-6 text-sm leading-relaxed text-gray-300">
-              Adicione a foto original do chinelo em <code className="mx-1 rounded bg-white/10 px-1.5 py-0.5 text-white">public/chinelo.png</code> para exibi-la aqui.
-            </div>
-          )}
+        <div className="border-t border-red-600/60 px-5 py-4 text-center">
+          <p className="text-sm font-bold">
+            Resultado: <span className="text-red-400">{profile.name}</span>
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-gray-300">
+            Este resultado é uma indicação de estilo e não confirma premiação.
+          </p>
         </div>
       </section>
 
-      <section className="rounded-2xl border-2 border-red-600 bg-black p-5 text-center text-white shadow-lg" aria-label="Cronômetro visual de dez minutos">
+      <section className="rounded-2xl border-2 border-red-600 bg-black p-5 text-center text-white shadow-lg" aria-label="Contador visual de dez minutos">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-300">Contador visual</p>
-        <p className="mt-1 text-xs text-gray-400">10 minutos desde a conclusão do quiz</p>
         <p className="my-3 text-5xl font-black tabular-nums text-red-500" role="timer" aria-live="off">{timeText}</p>
         <p className="text-xs leading-relaxed text-gray-300">
-          Apenas informativo: não representa reserva, disponibilidade garantida ou prazo para pagamento.
+          Informativo: não representa reserva, prazo garantido ou urgência de pagamento.
         </p>
       </section>
 
