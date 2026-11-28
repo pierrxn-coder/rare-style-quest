@@ -1,6 +1,5 @@
 import { Gift, ShieldCheck, Zap } from "lucide-react";
 
-import heroAsset from "@/assets/quiz-natal.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import { RulesDrawer } from "@/components/quiz/RulesDrawer";
 import { PROMO } from "@/lib/promo";
@@ -10,8 +9,8 @@ export function Intro({ onStart }: { onStart: () => void }) {
   return (
     <div className="animate-rise-in">
       <img
-        src={heroAsset.url}
-        alt="Quiz de Natal: responda e concorra a Camiseta Premium, Camiseta Lacoste, Tênis Top e Boné Lacoste"
+        src="/file_00000000f8f8820ebbb1fce84b01f78a.png"
+        alt="Sorteio: concorra a um dos chinelos"
         width={720}
         height={983}
         fetchPriority="high"
